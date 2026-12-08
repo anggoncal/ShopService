@@ -8,13 +8,6 @@ public class ProductRepo {
         products.add(product);
     }
 
-    public void removeById(String id) {
-        Product product = findById(id);
-
-        if (product == null) return;
-        products.remove(product);
-    }
-
     public Product findById(String id) {
         for (Product product : products) {
             String productId = product.id();
@@ -25,6 +18,13 @@ public class ProductRepo {
         }
 
         return null;
+    }
+
+    public void removeById(String id) {
+        Product product = findById(id);
+
+        if (product == null) return;
+        products.remove(product);
     }
 
     public List<Product> getAllProducts() {
