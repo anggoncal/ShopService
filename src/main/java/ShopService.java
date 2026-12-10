@@ -13,15 +13,14 @@ public class ShopService {
         this.orderRepo = orderRepo;
     }
 
-    public void placeOrder(Map<String, Integer> quantitiesByProductId) {
-        List<Product> products = new ArrayList<>();
+    public Order placeOrder(Map<String, Integer> quantitiesByProductId) {
         List<OrderItem> orderItems = new ArrayList<>();
 
         for (String productId : quantitiesByProductId.keySet()) {
             Product product = productRepo.findById(productId);
             if (product == null) {
                 System.out.println("Product not found.");
-                return;
+                return null;
             }
 
             int quantity = quantitiesByProductId.get(productId);
@@ -32,5 +31,7 @@ public class ShopService {
         Order order = new Order(String.valueOf(nextOrderNumber), orderItems);
         orderRepo.addOrder(order);
         nextOrderNumber++;
+
+        return order;
     }
 }
